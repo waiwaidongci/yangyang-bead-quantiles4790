@@ -17,3 +17,17 @@ class RunStatus(StrEnum):
 class Decision(StrEnum):
     APPROVED = 'approved'
     REJECTED = 'rejected'
+
+
+class AcceptanceStatus(StrEnum):
+    PENDING = 'pending'
+    COMPLETED = 'completed'
+    FAILED = 'failed'
+    APPROVED = 'approved'
+    REJECTED = 'rejected'
+
+
+class GradeStatus(StrEnum):
+    PASS = 'pass'
+    STOP = 'stop'
+    NOT_GRADABLE = 'not_gradable'

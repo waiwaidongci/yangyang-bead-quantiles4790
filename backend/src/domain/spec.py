@@ -12,7 +12,13 @@ COLUMNS = ("stage", "bench", "sample_id", "lower_um", "upper_um", "bead_count", 
 BASELINE, BLIND, TRANSFER = "baseline", "blind", "transfer"
 TEST, REFERENCE = "test", "reference"
 FINE, MEDIUM, COARSE = "fine", "medium", "coarse"
+GRADES = (FINE, MEDIUM, COARSE)
 MAX_DIAMETER_UM = 10_000.0
+
+# 盲样配对验收使用独立台账：基线直方图与盲样读数同表，读数记录所属组、袋标与来源。
+PAIRING_COLUMNS = ("stage", "bench", "group", "bag", "reading_id",
+                   "lower_um", "upper_um", "bead_count", "d50_um", "source")
+ORIGINAL, LATE = "original", "late"
 
 PARAMETERS = {
     "fine_cut_um": {"label": "参考台细档上界（μm）", "type": "number", "default": 150.0,

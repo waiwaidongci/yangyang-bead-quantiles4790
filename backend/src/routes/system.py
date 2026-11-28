@@ -25,7 +25,11 @@ def health(session: Db):
 
 @router.get('/spec')
 def project_spec():
-    return {**PROJECT, 'columns': COLUMNS, 'parameters': PARAMETERS, 'example_options': EXAMPLE_OPTIONS}
+    from src.domain.project_info import PAIRING
+    from src.domain.spec import PAIRING_COLUMNS
+    return {**PROJECT, 'columns': COLUMNS, 'parameters': PARAMETERS, 'example_options': EXAMPLE_OPTIONS,
+            'pairing': {**PAIRING, 'columns': PAIRING_COLUMNS,
+                        'parameters': PARAMETERS, 'example_options': EXAMPLE_OPTIONS}}
 
 
 @router.get('/audit')
